@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="IPQC Hub">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="IPQC Hub">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="format-detection" content="telephone=no">
+    <title>IPQC WorkHub</title>
+    <!-- Biểu tượng & Manifest PWA tự động cho iPhone & Android -->
+    <link id="pwa-manifest" rel="manifest">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180">
+    <link id="pwa-favicon" rel="icon" type="image/png">
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --nav-base-height: 58px;
+            --nav-total-height: calc(var(--nav-base-height) + var(--safe-bottom));
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        button, a, .app-tile, .dock-item {
+            touch-action: manipulation;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b1120;
+            color: #f8fafc;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* =========================================================
+           THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (CHỈ GIỮ NÚT HOME GỌN GÀNG)
+           ========================================================= */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-total-height);
+            padding-bottom: var(--safe-bottom);
+            background: rgba(11, 17, 32, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .dock-item {
+            min-width: 84px;
+            height: 46px;
+            padding: 0 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 12px;
+            transition: color 0.12s, background 0.12s, transform 0.1s;
+        }
+
+        .dock-item:active {
+            transform: scale(0.92);
+        }
+
+        .dock-ico {
+            font-size: 18px;
+            margin-bottom: 2px;
+            line-height: 1;
+        }
+
+        .dock-lbl {
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .dock-item.active {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.15);
+        }
+
+        /* =========================================================
+           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, 7 Ô ĐỒNG ĐỀU)
+           ========================================================= */
+        #view-home {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background:
+                radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 42%),
+                linear-gradient(170deg, #0b1120 0%, #0f172a 55%, #131c31 100%);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            padding: calc(var(--safe-top) + 14px) 14px calc(var(--nav-total-height) + 16px) 14px;
+        }
+
+        .home-wrapper {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .home-header {
+            text-align: center;
+        }
+
+        .home-badge-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .home-badge-text {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #38bdf8;
+        }
+
+        .home-title {
+            font-size: 22px;
+            font-weight: 900;
+            margin: 0 0 3px 0;
+            letter-spacing: -0.3px;
+            color: #f8fafc;
+        }
+
+        .home-sub {
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .app-tile {
+            background: rgba(30, 41, 59, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 18px;
+            padding: 13px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+            user-select: none;
+            height: 100%;
+        }
+
+        .app-tile:active {
+            transform: scale(0.95);
+            background: rgba(51, 65, 85, 0.95);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .tile-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+            flex-shrink: 0;
+        }
+
+        .tile-eco .tile-icon { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+        .tile-scan .tile-icon { background: linear-gradient(135deg, #059669, #34d399); }
+        .tile-onhold .tile-icon { background: linear-gradient(135deg, #e11d48, #fb7185); }
+        .tile-sn-web .tile-icon { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+        .tile-sn-form .tile-icon { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+        .tile-report .tile-icon { background: linear-gradient(135deg, #d97706, #fbbf24); }
+        .tile-fai .tile-icon { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+
+        .tile-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 3px;
+            line-height: 1.25;
+        }
+
+        .tile-desc {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.35;
+        }
+
+        /* =========================================================
+           KHUNG NHÚNG IFRAME & CHẾ ĐỘ TOÀN MÀN HÌNH
+           ========================================================= */
+        .iframe-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: var(--nav-total-height);
+            background: #0f172a;
+            z-index: 50;
+            flex-direction: column;
+        }
+
+        body.focus-mode .iframe-view {
+            bottom: 0;
+        }
+
+        body.focus-mode .iframe-topbar,
+        body.focus-mode .bottom-dock {
+            display: none;
+        }
+
+        .iframe-topbar {
+            min-height: calc(48px + var(--safe-top));
+            padding: var(--safe-top) 10px 0 10px;
+            background: #0b1120;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            flex-shrink: 0;
+        }
+
+        .iframe-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .btn-top-back {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(30, 41, 59, 0.9);
+            color: #38bdf8;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-top-back:active {
+            transform: scale(0.92);
+        }
+
+        .iframe-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .iframe-actions {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .btn-iframe-act {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+        }
+
+        .btn-iframe-act:active {
+            opacity: 0.78;
+        }
+
+        .btn-iframe-act.primary {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        .iframe-scroll-wrap {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            background: #ffffff;
+        }
+
+        .app-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        .iframe-loader {
+            position: absolute;
+            inset: 0;
+            background: #0f172a;
+            color: #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 5;
+            transition: opacity 0.2s ease;
+        }
+
+        .iframe-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid rgba(56, 189, 248, 0.22);
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .exit-focus-fab {
+            display: none;
+            position: fixed;
+            right: 14px;
+            bottom: calc(var(--safe-bottom) + 14px);
+            z-index: 600;
+            background: rgba(15, 23, 42, 0.92);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 999px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+        }
+
+        body.focus-mode .exit-focus-fab {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            width: 90%;
+            max-width: 340px;
+        }
+
+        .toast-msg {
+            background-color: rgba(16, 185, 129, 0.96);
+            color: white;
+            padding: 18px 24px;
+            border-radius: 18px;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toast-msg.show { opacity: 1; transform: scale(1); }
+        .toast-icon { font-size: 30px; line-height: 1; }
+    </style>
+</head>
+<body>
+
+<!-- =========================================================================
+     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, 7 CÔNG CỤ ĐỒNG ĐỀU
+     ========================================================================= -->
+<div id="view-home">
+    <div class="home-wrapper">
+        <div class="home-header">
+            <div class="home-badge-row">
+                <span class="status-dot"></span>
+                <span class="home-badge-text">TTI IPQC WORKHUB</span>
+            </div>
+            <h1 class="home-title">Sổ tay Kiểm tra</h1>
+            <p class="home-sub">Tất cả công cụ IPQC trong 1 Web App</p>
+        </div>
+
+        <div class="app-grid">
+            <!-- 1. CHECK ECO -->
+            <div class="app-tile tile-eco" onclick="switchApp('ECO')">
+                <div class="tile-icon">⚡</div>
+                <div class="tile-title">Check ECO</div>
+                <div class="tile-desc">Tra cứu ECO, Trạm WI & Cập nhật S/N</div>
+            </div>
+
+            <!-- 2. CHECK LABEL -->
+            <div class="app-tile tile-scan" onclick="switchApp('SCAN')">
+                <div class="tile-icon">🔍</div>
+                <div class="tile-title">Check Label</div>
+                <div class="tile-desc">Quét kiểm tra & đối chiếu tem nhãn</div>
+            </div>
+
+            <!-- 3. ONHOLD / REWORK -->
+            <div class="app-tile tile-onhold" onclick="switchApp('ONHOLD')">
+                <div class="tile-icon">🛑</div>
+                <div class="tile-title">Onhold / Rework</div>
+                <div class="tile-desc">Quản lý hàng Onhold & Rework FC</div>
+            </div>
+
+            <!-- 4. INPUT SN - WEB -->
+            <div class="app-tile tile-sn-web" onclick="switchApp('INPUT_SN')">
+                <div class="tile-icon">🔢</div>
+                <div class="tile-title">Input SN - Web</div>
+                <div class="tile-desc">Quét & nhập nhanh S/N trên Web</div>
+            </div>
+
+            <!-- 5. INPUT SN - FORM -->
+            <div class="app-tile tile-sn-form" onclick="switchApp('INPUT_SN_FORM')">
+                <div class="tile-icon">📝</div>
+                <div class="tile-title">Input SN - Form</div>
+                <div class="tile-desc">Biểu mẫu nhập Serial Number MS Form</div>
+            </div>
+
+            <!-- 6. REPORT LABEL -->
+            <div class="app-tile tile-report" onclick="switchApp('REPORT')">
+                <div class="tile-icon">📸</div>
+                <div class="tile-title">Report Label</div>
+                <div class="tile-desc">Gửi ảnh kiểm tra tem lên SharePoint</div>
+            </div>
+
+            <!-- 7. FAI TEARDOWN -->
+            <div class="app-tile tile-fai" onclick="switchApp('FAI')">
+                <div class="tile-icon">🛠️</div>
+                <div class="tile-title">FAI Teardown</div>
+                <div class="tile-desc">Form báo cáo kiểm tra FAI Teardown</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     7 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
+     ========================================================================= -->
+
+<!-- 1. CHECK ECO -->
+<div id="view-ECO" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">⚡ Check ECO</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('ECO')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://trackingecofc.netlify.app/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-ECO">
+            <div class="spinner"></div>
+            <div>Đang mở Check ECO...</div>
+        </div>
+        <iframe id="iframe-ECO" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 2. CHECK LABEL -->
+<div id="view-SCAN" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">🔍 Check Label</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('SCAN')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://scansystems.pages.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-SCAN">
+            <div class="spinner"></div>
+            <div>Đang mở Check Label...</div>
+        </div>
+        <iframe id="iframe-SCAN" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 3. ONHOLD / REWORK -->
+<div id="view-ONHOLD" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">🛑 Onhold / Rework</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('ONHOLD')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://onhold-reworkfc.tiencosa96.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-ONHOLD">
+            <div class="spinner"></div>
+            <div>Đang mở Onhold / Rework...</div>
+        </div>
+        <iframe id="iframe-ONHOLD" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 4. INPUT SN - WEB -->
+<div id="view-INPUT_SN" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">🔢 Input SN - Web</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('INPUT_SN')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://sn-input-leon.pages.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-INPUT_SN">
+            <div class="spinner"></div>
+            <div>Đang mở Input SN - Web...</div>
+        </div>
+        <iframe id="iframe-INPUT_SN" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 5. INPUT SN - FORM -->
+<div id="view-INPUT_SN_FORM" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">📝 Input SN - Form</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('INPUT_SN_FORM')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UM0dNS1dBOTZDRkI3RU44Qk01WlNUMVkyMy4u" target="_blank" rel="noopener">↗️ Mở Safari</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-INPUT_SN_FORM">
+            <div class="spinner"></div>
+            <div>Đang mở Input SN - Form...</div>
+        </div>
+        <iframe id="iframe-INPUT_SN_FORM" class="app-iframe" allow="camera *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 6. REPORT LABEL -->
+<div id="view-REPORT" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">📸 Report Label</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('REPORT')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UQzlSTlNNWDk3QzFIV1cyNVhSWUk1MzJCUS4u" target="_blank" rel="noopener">↗️ Mở Safari</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-REPORT">
+            <div class="spinner"></div>
+            <div>Đang mở Report Label...</div>
+        </div>
+        <iframe id="iframe-REPORT" class="app-iframe" allow="camera *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 7. FAI TEARDOWN -->
+<div id="view-FAI" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">🛠️ FAI Teardown</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('FAI')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u" target="_blank" rel="noopener">↗️ Mở Safari</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-FAI">
+            <div class="spinner"></div>
+            <div>Đang mở FAI Teardown...</div>
+        </div>
+        <iframe id="iframe-FAI" class="app-iframe" allow="camera *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- NÚT NỔI THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH -->
+<button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh Menu</button>
+
+<!-- =========================================================================
+     THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (CHỈ GIỮ NÚT HOME)
+     ========================================================================= -->
+<div class="bottom-dock">
+    <div class="dock-item active" id="dock-HOME" onclick="switchApp('HOME')">
+        <span class="dock-ico">🏠</span>
+        <span class="dock-lbl">Home</span>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+    const APP_URLS = {
+        ECO: "https://trackingecofc.netlify.app/",
+        SCAN: "https://scansystems.pages.dev/",
+        ONHOLD: "https://onhold-reworkfc.tiencosa96.workers.dev/",
+        INPUT_SN: "https://sn-input-leon.pages.dev/",
+        INPUT_SN_FORM: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UM0dNS1dBOTZDRkI3RU44Qk01WlNUMVkyMy4u&embed=true",
+        REPORT: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UQzlSTlNNWDk3QzFIV1cyNVhSWUk1MzJCUS4u&embed=true",
+        FAI: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u&embed=true"
+    };
+
+    const IFRAME_APPS = Object.keys(APP_URLS);
+    const loadedIframes = {};
+    const loaderTimers = {};
+    let currentApp = 'HOME';
+
+    function generatePwaIconDataUrl(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(0.55, '#1e3a8a');
+        bgGrad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        const glow = ctx.createRadialGradient(size * 0.5, size * 0.4, size * 0.05, size * 0.5, size * 0.4, size * 0.45);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.save();
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowColor = 'rgba(14, 165, 233, 0.6)';
+        ctx.shadowBlur = size * 0.06;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.54, size * 0.14);
+        ctx.lineTo(size * 0.30, size * 0.49);
+        ctx.lineTo(size * 0.48, size * 0.49);
+        ctx.lineTo(size * 0.43, size * 0.67);
+        ctx.lineTo(size * 0.70, size * 0.37);
+        ctx.lineTo(size * 0.52, size * 0.37);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = `900 ${Math.round(size * 0.18)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('IPQC', size * 0.5, size * 0.81);
+
+        return canvas.toDataURL('image/png');
+    }
+
+    function setupNativePwa() {
+        try {
+            const icon180 = generatePwaIconDataUrl(180);
+            const icon512 = generatePwaIconDataUrl(512);
+
+            const appleLink = document.getElementById('pwa-apple-icon');
+            const favLink = document.getElementById('pwa-favicon');
+            if (appleLink) appleLink.href = icon180;
+            if (favLink) favLink.href = icon180;
+
+            const startHref = (window.location && /^https?:/.test(window.location.href)) ? window.location.href : '/';
+            const manifestObj = {
+                name: "IPQC WorkHub",
+                short_name: "IPQC Hub",
+                description: "Sổ tay Kiểm tra IPQC - Gom trọn 7 công cụ trong 1 Web App",
+                start_url: startHref,
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#0b1120",
+                theme_color: "#0b1120",
+                icons: [
+                    { src: icon180, sizes: "180x180", type: "image/png", purpose: "any" },
+                    { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.getElementById('pwa-manifest');
+            if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+        } catch (err) {}
+
+        try {
+            if (window.history && window.location && /^https?:/.test(window.location.href)) {
+                history.replaceState({ app: 'HOME' }, '', window.location.href);
+                window.addEventListener('popstate', (event) => {
+                    const targetApp = (event.state && event.state.app) ? event.state.app : 'HOME';
+                    if (targetApp !== currentApp) {
+                        switchApp(targetApp, false);
+                    }
+                });
+            }
+        } catch (e) {}
+    }
+
+    function hideLoader(appKey) {
+        const loader = document.getElementById('loader-' + appKey);
+        if (loader) {
+            loader.classList.add('hidden');
+        }
+        if (loaderTimers[appKey]) {
+            clearTimeout(loaderTimers[appKey]);
+            delete loaderTimers[appKey];
+        }
+    }
+
+    function showLoaderWithTimeout(appKey) {
+        const loader = document.getElementById('loader-' + appKey);
+        if (loader) {
+            loader.classList.remove('hidden');
+        }
+        if (loaderTimers[appKey]) {
+            clearTimeout(loaderTimers[appKey]);
+        }
+        loaderTimers[appKey] = setTimeout(() => {
+            hideLoader(appKey);
+        }, 7000);
+    }
+
+    function initIframeListeners() {
+        IFRAME_APPS.forEach((appKey) => {
+            const ifr = document.getElementById('iframe-' + appKey);
+            if (!ifr) return;
+            ifr.addEventListener('load', () => {
+                if (loadedIframes[appKey]) {
+                    hideLoader(appKey);
+                }
+            });
+        });
+    }
+
+    function switchApp(appKey, pushState = true) {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+        }
+
+        const targetKey = (appKey === 'HOME' || APP_URLS[appKey]) ? appKey : 'HOME';
+        currentApp = targetKey;
+
+        const homeEl = document.getElementById('view-home');
+        if (homeEl) {
+            homeEl.style.display = (targetKey === 'HOME') ? 'flex' : 'none';
+        }
+
+        IFRAME_APPS.forEach((key) => {
+            const viewEl = document.getElementById('view-' + key);
+            if (viewEl) {
+                viewEl.style.display = (targetKey === key) ? 'flex' : 'none';
+            }
+        });
+
+        const isIframeView = targetKey !== 'HOME';
+        document.body.style.overflow = isIframeView ? 'hidden' : '';
+
+        if (!isIframeView) {
+            toggleFocusMode(false);
+        } else {
+            const ifr = document.getElementById('iframe-' + targetKey);
+            if (ifr && !loadedIframes[targetKey]) {
+                loadedIframes[targetKey] = true;
+                showLoaderWithTimeout(targetKey);
+                ifr.setAttribute('src', APP_URLS[targetKey]);
+            }
+        }
+
+        const homeDock = document.getElementById('dock-HOME');
+        if (homeDock) {
+            homeDock.classList.toggle('active', targetKey === 'HOME');
+        }
+
+        if (pushState) {
+            try {
+                if (window.history && window.location && /^https?:/.test(window.location.href)) {
+                    history.pushState({ app: targetKey }, '', window.location.href);
+                }
+            } catch (e) {}
+        }
+    }
+
+    function reloadIframe(appKey) {
+        const ifr = document.getElementById('iframe-' + appKey);
+        if (!ifr) return;
+        loadedIframes[appKey] = true;
+        showLoaderWithTimeout(appKey);
+        ifr.src = APP_URLS[appKey];
+    }
+
+    function toggleFocusMode(enable) {
+        if (enable) {
+            document.body.classList.add('focus-mode');
+        } else {
+            document.body.classList.remove('focus-mode');
+        }
+    }
+
+    function showToast(msg) {
+        const toastContainer = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.innerHTML = `<div class="toast-icon">✅</div><div>${msg}</div>`;
+        toast.onclick = function () {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 220);
+        };
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 220);
+            }
+        }, 2300);
+    }
+
+    setupNativePwa();
+    initIframeListeners();
+</script>
+</body>
+</html>
