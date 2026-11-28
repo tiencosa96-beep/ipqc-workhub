@@ -47,14 +47,15 @@
         }
 
         /* =========================================================
-           THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (NÚT HOME NẰM SÁT DƯỚI CÙNG)
+           THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (LUÔN CỐ ĐỊNH SÁT MÉP DƯỚI)
            ========================================================= */
         .bottom-dock {
             position: fixed;
-            bottom: 0;
             left: 0;
             right: 0;
+            bottom: 0;
             height: var(--nav-total-height);
+            min-height: var(--nav-total-height);
             padding-bottom: var(--safe-bottom);
             background: rgba(11, 17, 32, 0.96);
             backdrop-filter: blur(18px);
@@ -63,14 +64,17 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            z-index: 500;
+            z-index: 900;
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            will-change: transform;
             box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
         }
 
         .dock-item {
             min-width: 84px;
-            height: 40px;
-            padding: 0 14px 2px 14px;
+            height: var(--nav-base-height);
+            padding: 2px 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -260,8 +264,7 @@
             bottom: 0;
         }
 
-        body.focus-mode .iframe-topbar,
-        body.focus-mode .bottom-dock {
+        body.focus-mode .iframe-topbar {
             display: none;
         }
 
@@ -404,15 +407,15 @@
         .exit-focus-fab {
             display: none;
             position: fixed;
-            right: 14px;
-            bottom: calc(var(--safe-bottom) + 14px);
-            z-index: 600;
+            right: 12px;
+            bottom: calc(var(--nav-total-height) + 10px);
+            z-index: 950;
             background: rgba(15, 23, 42, 0.92);
             color: #38bdf8;
             border: 1px solid rgba(56, 189, 248, 0.45);
             border-radius: 999px;
-            padding: 9px 14px;
-            font-size: 12px;
+            padding: 8px 13px;
+            font-size: 11.5px;
             font-weight: 800;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
             cursor: pointer;
@@ -689,10 +692,10 @@
 </div>
 
 <!-- NÚT NỔI THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH -->
-<button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh Menu</button>
+<button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh trên</button>
 
 <!-- =========================================================================
-     THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (CHỈ GIỮ NÚT HOME)
+     THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (LUÔN CỐ ĐỊNH Ở DƯỚI CÙNG)
      ========================================================================= -->
 <div class="bottom-dock">
     <div class="dock-item active" id="dock-HOME" onclick="switchApp('HOME')">
