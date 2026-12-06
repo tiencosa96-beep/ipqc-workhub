@@ -109,7 +109,7 @@
         }
 
         /* =========================================================
-           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, 7 Ô ĐỒNG ĐỀU)
+           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, 8 Ô ĐỒNG ĐỀU)
            ========================================================= */
         #view-home {
             min-height: 100vh;
@@ -230,6 +230,7 @@
         .tile-sn-form .tile-icon { background: linear-gradient(135deg, #2563eb, #60a5fa); }
         .tile-report .tile-icon { background: linear-gradient(135deg, #d97706, #fbbf24); }
         .tile-fai .tile-icon { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+        .tile-equip .tile-icon { background: linear-gradient(135deg, #4f46e5, #818cf8); }
 
         .tile-title {
             font-size: 14px;
@@ -467,7 +468,7 @@
 <body>
 
 <!-- =========================================================================
-     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, 7 CÔNG CỤ ĐỒNG ĐỀU
+     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, 8 CÔNG CỤ ĐỒNG ĐỀU
      ========================================================================= -->
 <div id="view-home">
     <div class="home-wrapper">
@@ -529,12 +530,19 @@
                 <div class="tile-title">FAI Teardown</div>
                 <div class="tile-desc">Form báo cáo kiểm tra FAI Teardown</div>
             </div>
+
+            <!-- 8. EQUIPMENT CONTROL -->
+            <div class="app-tile tile-equip" onclick="switchApp('EQUIP')">
+                <div class="tile-icon">⚙️</div>
+                <div class="tile-title">Equipment Control</div>
+                <div class="tile-desc">Quản lý thiết bị, kiểm soát PM & Mượn/Trả</div>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- =========================================================================
-     7 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
+     8 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
      ========================================================================= -->
 
 <!-- 1. CHECK ECO -->
@@ -691,6 +699,28 @@
     </div>
 </div>
 
+<!-- 8. EQUIPMENT CONTROL -->
+<div id="view-EQUIP" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">⚙️ Equipment Control</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('EQUIP')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://ipqc-equipment-control.ipqc.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-EQUIP">
+            <div class="spinner"></div>
+            <div>Đang mở Equipment Control...</div>
+        </div>
+        <iframe id="iframe-EQUIP" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
 <!-- NÚT NỔI THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH -->
 <button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh trên</button>
 
@@ -714,7 +744,8 @@
         INPUT_SN: "https://sn-input-leon.pages.dev/",
         INPUT_SN_FORM: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UM0dNS1dBOTZDRkI3RU44Qk01WlNUMVkyMy4u&embed=true",
         REPORT: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UQzlSTlNNWDk3QzFIV1cyNVhSWUk1MzJCUS4u&embed=true",
-        FAI: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u&embed=true"
+        FAI: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u&embed=true",
+        EQUIP: "https://ipqc-equipment-control.ipqc.workers.dev/"
     };
 
     const IFRAME_APPS = Object.keys(APP_URLS);
@@ -779,7 +810,7 @@
             const manifestObj = {
                 name: "IPQC WorkHub",
                 short_name: "IPQC Hub",
-                description: "Sổ tay Kiểm tra IPQC - Gom trọn 7 công cụ trong 1 Web App",
+                description: "Sổ tay Kiểm tra IPQC - Gom trọn 8 công cụ trong 1 Web App",
                 start_url: startHref,
                 display: "standalone",
                 orientation: "portrait",
