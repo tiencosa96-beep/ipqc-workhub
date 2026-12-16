@@ -232,6 +232,7 @@
         .tile-fai .tile-icon { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
         .tile-fai-insp .tile-icon { background: linear-gradient(135deg, #0d9488, #2dd4bf); }
         .tile-changeover .tile-icon { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+        .tile-equip .tile-icon { background: linear-gradient(135deg, #ea580c, #fb923c); }
 
         .tile-title {
             font-size: 14px;
@@ -487,62 +488,70 @@
             <div class="app-tile tile-eco" onclick="switchApp('ECO')">
                 <div class="tile-icon">⚡</div>
                 <div class="tile-title">Check ECO</div>
+            
             </div>
 
             <!-- 2. CHECK FAI (TTI FAI INSPECTION) -->
             <div class="app-tile tile-fai-insp" onclick="switchApp('FAI_INSP')">
                 <div class="tile-icon">📋</div>
                 <div class="tile-title">FAI Inspection</div>
-               
+          
             </div>
 
             <!-- 3. ONHOLD / REWORK -->
             <div class="app-tile tile-onhold" onclick="switchApp('ONHOLD')">
                 <div class="tile-icon">🛑</div>
                 <div class="tile-title">Onhold / Rework</div>
-                
+          
             </div>
 
             <!-- 4. CHECK LABEL -->
             <div class="app-tile tile-scan" onclick="switchApp('SCAN')">
                 <div class="tile-icon">🔍</div>
                 <div class="tile-title">Check Label</div>
-            
+         
             </div>
 
-            <!-- 5. MODEL CHANGEOVER -->
+            <!-- 5. IPQC EQUIPMENT & PM CONTROL -->
+            <div class="app-tile tile-equip" onclick="switchApp('EQUIP')">
+                <div class="tile-icon">⚙️</div>
+                <div class="tile-title">IPQC Equipment & PM Control</div>
+        
+            </div>
+
+            <!-- 6. MODEL CHANGEOVER -->
             <div class="app-tile tile-changeover" onclick="switchApp('CHANGEOVER')">
                 <div class="tile-icon">🔄</div>
                 <div class="tile-title">Model Changeover</div>
-              
+        
             </div>
 
             <!-- 6. INPUT SN - WEB -->
             <div class="app-tile tile-sn-web" onclick="switchApp('INPUT_SN')">
                 <div class="tile-icon">🔢</div>
                 <div class="tile-title">Input SN - Web</div>
-                
+            
             </div>
 
             <!-- 7. REPORT LABEL -->
             <div class="app-tile tile-report" onclick="switchApp('REPORT')">
                 <div class="tile-icon">📸</div>
                 <div class="tile-title">Report Label</div>
-               
+      
             </div>
 
             <!-- 8. REPORT TEARDOWN (FAI TEARDOWN) -->
             <div class="app-tile tile-fai" onclick="switchApp('FAI')">
                 <div class="tile-icon">🛠️</div>
                 <div class="tile-title">Report Teardown</div>
-               
+            
             </div>
 
             <!-- 9. INPUT SN - FORM -->
             <div class="app-tile tile-sn-form" onclick="switchApp('INPUT_SN_FORM')">
                 <div class="tile-icon">📝</div>
                 <div class="tile-title">Input SN - Form</div>
-               
+        
             </div>
         </div>
     </div>
@@ -593,6 +602,28 @@
             <div>Đang mở Check Label...</div>
         </div>
         <iframe id="iframe-SCAN" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 2B. IPQC EQUIPMENT & PM CONTROL -->
+<div id="view-EQUIP" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">⚙️ IPQC Equipment & PM Control</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('EQUIP')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://ipqc-equipment-control.ipqc.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-EQUIP">
+            <div class="spinner"></div>
+            <div>Đang mở IPQC Equipment & PM Control...</div>
+        </div>
+        <iframe id="iframe-EQUIP" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
     </div>
 </div>
 
@@ -769,6 +800,7 @@
     const APP_URLS = {
         ECO: "https://trackingecofc.netlify.app/",
         SCAN: "https://scansystems.pages.dev/",
+        EQUIP: "https://ipqc-equipment-control.ipqc.workers.dev/",
         ONHOLD: "https://onhold-reworkfc.tiencosa96.workers.dev/",
         INPUT_SN: "https://sn-input-leon.pages.dev/",
         INPUT_SN_FORM: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UM0dNS1dBOTZDRkI3RU44Qk01WlNUMVkyMy4u&embed=true",
