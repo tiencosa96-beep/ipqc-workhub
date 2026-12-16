@@ -109,7 +109,7 @@
         }
 
         /* =========================================================
-           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, 8 Ô ĐỒNG ĐỀU)
+           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, 7 Ô ĐỒNG ĐỀU)
            ========================================================= */
         #view-home {
             min-height: 100vh;
@@ -230,7 +230,8 @@
         .tile-sn-form .tile-icon { background: linear-gradient(135deg, #2563eb, #60a5fa); }
         .tile-report .tile-icon { background: linear-gradient(135deg, #d97706, #fbbf24); }
         .tile-fai .tile-icon { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
-        .tile-equip .tile-icon { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+        .tile-fai-insp .tile-icon { background: linear-gradient(135deg, #0d9488, #2dd4bf); }
+        .tile-changeover .tile-icon { background: linear-gradient(135deg, #4f46e5, #818cf8); }
 
         .tile-title {
             font-size: 14px;
@@ -468,7 +469,7 @@
 <body>
 
 <!-- =========================================================================
-     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, 8 CÔNG CỤ ĐỒNG ĐỀU
+     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, 7 CÔNG CỤ ĐỒNG ĐỀU
      ========================================================================= -->
 <div id="view-home">
     <div class="home-wrapper">
@@ -489,11 +490,11 @@
                 <div class="tile-desc">Tra cứu ECO, Trạm WI & Cập nhật S/N</div>
             </div>
 
-            <!-- 2. CHECK LABEL -->
-            <div class="app-tile tile-scan" onclick="switchApp('SCAN')">
-                <div class="tile-icon">🔍</div>
-                <div class="tile-title">Check Label</div>
-                <div class="tile-desc">Quét kiểm tra & đối chiếu tem nhãn</div>
+            <!-- 2. CHECK FAI (TTI FAI INSPECTION) -->
+            <div class="app-tile tile-fai-insp" onclick="switchApp('FAI_INSP')">
+                <div class="tile-icon">📋</div>
+                <div class="tile-title">Check FAI</div>
+                <div class="tile-desc">Kiểm tra & đánh giá FAI sản phẩm</div>
             </div>
 
             <!-- 3. ONHOLD / REWORK -->
@@ -503,46 +504,53 @@
                 <div class="tile-desc">Quản lý hàng Onhold & Rework FC</div>
             </div>
 
-            <!-- 4. INPUT SN - WEB -->
+            <!-- 4. CHECK LABEL -->
+            <div class="app-tile tile-scan" onclick="switchApp('SCAN')">
+                <div class="tile-icon">🔍</div>
+                <div class="tile-title">Check Label</div>
+                <div class="tile-desc">Quét kiểm tra & đối chiếu tem nhãn</div>
+            </div>
+
+            <!-- 5. MODEL CHANGEOVER -->
+            <div class="app-tile tile-changeover" onclick="switchApp('CHANGEOVER')">
+                <div class="tile-icon">🔄</div>
+                <div class="tile-title">Model Changeover</div>
+                <div class="tile-desc">Kiểm tra chuyển đổi Model trên chuyền</div>
+            </div>
+
+            <!-- 6. INPUT SN - WEB -->
             <div class="app-tile tile-sn-web" onclick="switchApp('INPUT_SN')">
                 <div class="tile-icon">🔢</div>
                 <div class="tile-title">Input SN - Web</div>
                 <div class="tile-desc">Quét & nhập nhanh S/N trên Web</div>
             </div>
 
-            <!-- 5. INPUT SN - FORM -->
-            <div class="app-tile tile-sn-form" onclick="switchApp('INPUT_SN_FORM')">
-                <div class="tile-icon">📝</div>
-                <div class="tile-title">Input SN - Form</div>
-                <div class="tile-desc">Biểu mẫu nhập Serial Number MS Form</div>
-            </div>
-
-            <!-- 6. REPORT LABEL -->
+            <!-- 7. REPORT LABEL -->
             <div class="app-tile tile-report" onclick="switchApp('REPORT')">
                 <div class="tile-icon">📸</div>
                 <div class="tile-title">Report Label</div>
                 <div class="tile-desc">Gửi ảnh kiểm tra tem lên SharePoint</div>
             </div>
 
-            <!-- 7. FAI TEARDOWN -->
+            <!-- 8. REPORT TEARDOWN (FAI TEARDOWN) -->
             <div class="app-tile tile-fai" onclick="switchApp('FAI')">
                 <div class="tile-icon">🛠️</div>
-                <div class="tile-title">FAI Teardown</div>
+                <div class="tile-title">Report Teardown</div>
                 <div class="tile-desc">Form báo cáo kiểm tra FAI Teardown</div>
             </div>
 
-            <!-- 8. EQUIPMENT CONTROL -->
-            <div class="app-tile tile-equip" onclick="switchApp('EQUIP')">
-                <div class="tile-icon">⚙️</div>
-                <div class="tile-title">Equipment Control</div>
-                <div class="tile-desc">Quản lý thiết bị, kiểm soát PM & Mượn/Trả</div>
+            <!-- 9. INPUT SN - FORM -->
+            <div class="app-tile tile-sn-form" onclick="switchApp('INPUT_SN_FORM')">
+                <div class="tile-icon">📝</div>
+                <div class="tile-title">Input SN - Form</div>
+                <div class="tile-desc">Biểu mẫu nhập Serial Number MS Form</div>
             </div>
         </div>
     </div>
 </div>
 
 <!-- =========================================================================
-     8 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
+     7 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
      ========================================================================= -->
 
 <!-- 1. CHECK ECO -->
@@ -699,25 +707,47 @@
     </div>
 </div>
 
-<!-- 8. EQUIPMENT CONTROL -->
-<div id="view-EQUIP" class="iframe-view">
+<!-- 8. TTI FAI INSPECTION -->
+<div id="view-FAI_INSP" class="iframe-view">
     <div class="iframe-topbar">
         <div class="iframe-title-wrap">
             <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
-            <span class="iframe-title">⚙️ Equipment Control</span>
+            <span class="iframe-title">📋 TTI FAI Inspection</span>
         </div>
         <div class="iframe-actions">
             <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
-            <button class="btn-iframe-act" onclick="reloadIframe('EQUIP')" title="Tải lại">🔄</button>
-            <a class="btn-iframe-act primary" href="https://ipqc-equipment-control.ipqc.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+            <button class="btn-iframe-act" onclick="reloadIframe('FAI_INSP')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://tti-fai-inspection.tiencosa96.workers.dev" target="_blank" rel="noopener">↗️ Mở riêng</a>
         </div>
     </div>
     <div class="iframe-scroll-wrap">
-        <div class="iframe-loader" id="loader-EQUIP">
+        <div class="iframe-loader" id="loader-FAI_INSP">
             <div class="spinner"></div>
-            <div>Đang mở Equipment Control...</div>
+            <div>Đang mở TTI FAI Inspection...</div>
         </div>
-        <iframe id="iframe-EQUIP" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+        <iframe id="iframe-FAI_INSP" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
+<!-- 9. MODEL CHANGEOVER -->
+<div id="view-CHANGEOVER" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">🔄 Model Changeover</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('CHANGEOVER')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://tti-model-changeover.ipqc.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-CHANGEOVER">
+            <div class="spinner"></div>
+            <div>Đang mở Model Changeover...</div>
+        </div>
+        <iframe id="iframe-CHANGEOVER" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
     </div>
 </div>
 
@@ -745,7 +775,8 @@
         INPUT_SN_FORM: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UM0dNS1dBOTZDRkI3RU44Qk01WlNUMVkyMy4u&embed=true",
         REPORT: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UQzlSTlNNWDk3QzFIV1cyNVhSWUk1MzJCUS4u&embed=true",
         FAI: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u&embed=true",
-        EQUIP: "https://ipqc-equipment-control.ipqc.workers.dev/"
+        FAI_INSP: "https://tti-fai-inspection.tiencosa96.workers.dev",
+        CHANGEOVER: "https://tti-model-changeover.ipqc.workers.dev/"
     };
 
     const IFRAME_APPS = Object.keys(APP_URLS);
@@ -810,7 +841,7 @@
             const manifestObj = {
                 name: "IPQC WorkHub",
                 short_name: "IPQC Hub",
-                description: "Sổ tay Kiểm tra IPQC - Gom trọn 8 công cụ trong 1 Web App",
+                description: "Sổ tay Kiểm tra IPQC - Gom trọn 7 công cụ trong 1 Web App",
                 start_url: startHref,
                 display: "standalone",
                 orientation: "portrait",
