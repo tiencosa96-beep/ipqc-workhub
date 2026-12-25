@@ -234,6 +234,7 @@
         .tile-changeover .tile-icon { background: linear-gradient(135deg, #4f46e5, #818cf8); }
         .tile-equip .tile-icon { background: linear-gradient(135deg, #ea580c, #fb923c); }
         .tile-golden .tile-icon { background: linear-gradient(135deg, #ca8a04, #facc15); }
+        .tile-pm-lib .tile-icon { background: linear-gradient(135deg, #db2777, #f472b6); }
 
         .tile-title {
             font-size: 14px;
@@ -534,6 +535,13 @@
                 <div class="tile-desc">Thư viện mẫu chuẩn Golden Sample</div>
             </div>
 
+            <!-- 6C. PM DIGITAL LIBRARY -->
+            <div class="app-tile tile-pm-lib" onclick="switchApp('PM_LIB')">
+                <div class="tile-icon">📚</div>
+                <div class="tile-title">PM Digital Library</div>
+                <div class="tile-desc">Thư viện tài liệu số bảo trì PM</div>
+            </div>
+
             <!-- 7. INPUT SN - WEB -->
             <div class="app-tile tile-sn-web" onclick="switchApp('INPUT_SN')">
                 <div class="tile-icon">🔢</div>
@@ -811,6 +819,28 @@
     </div>
 </div>
 
+<!-- 11. PM DIGITAL LIBRARY -->
+<div id="view-PM_LIB" class="iframe-view">
+    <div class="iframe-topbar">
+        <div class="iframe-title-wrap">
+            <button class="btn-top-back" onclick="switchApp('HOME')" title="Về Trang chủ">‹</button>
+            <span class="iframe-title">📚 PM Digital Library</span>
+        </div>
+        <div class="iframe-actions">
+            <button class="btn-iframe-act" onclick="toggleFocusMode(true)" title="Toàn màn hình">⤢</button>
+            <button class="btn-iframe-act" onclick="reloadIframe('PM_LIB')" title="Tải lại">🔄</button>
+            <a class="btn-iframe-act primary" href="https://pm-digital-library.ipqc.workers.dev/" target="_blank" rel="noopener">↗️ Mở riêng</a>
+        </div>
+    </div>
+    <div class="iframe-scroll-wrap">
+        <div class="iframe-loader" id="loader-PM_LIB">
+            <div class="spinner"></div>
+            <div>Đang mở PM Digital Library...</div>
+        </div>
+        <iframe id="iframe-PM_LIB" class="app-iframe" allow="camera *; microphone *; clipboard-write; fullscreen"></iframe>
+    </div>
+</div>
+
 <!-- NÚT NỔI THOÁT CHẾ ĐỘ TOÀN MÀN HÌNH -->
 <button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh trên</button>
 
@@ -838,7 +868,8 @@
         FAI: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=z8aMi6oOZEuY5G1GcsRJMGnoZKyDM1NMp4ufYK2BwZ9UNUdUNktQWFBIU0IxR0xVREFQOUdTTVZZUS4u&embed=true",
         FAI_INSP: "https://tti-fai-inspection.tiencosa96.workers.dev",
         CHANGEOVER: "https://tti-model-changeover.ipqc.workers.dev/",
-        GOLDEN: "https://golden-sample-library.ipqc.workers.dev/"
+        GOLDEN: "https://golden-sample-library.ipqc.workers.dev/",
+        PM_LIB: "https://pm-digital-library.ipqc.workers.dev/"
     };
 
     const IFRAME_APPS = Object.keys(APP_URLS);
