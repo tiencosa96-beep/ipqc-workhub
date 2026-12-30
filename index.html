@@ -47,7 +47,7 @@
         }
 
         /* =========================================================
-           THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (GIỮ NGUYÊN CHO ĐIỆN THOẠI)
+           THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (LUÔN CỐ ĐỊNH SÁT MÉP DƯỚI)
            ========================================================= */
         .bottom-dock {
             position: fixed;
@@ -109,7 +109,7 @@
         }
 
         /* =========================================================
-           MÀN HÌNH CHÍNH (MOBILE MẶC ĐỊNH)
+           MÀN HÌNH CHÍNH (TIÊU ĐỀ NẰM TRÊN CÙNG, CÁC Ô ĐỒNG ĐỀU)
            ========================================================= */
         #view-home {
             min-height: 100vh;
@@ -198,7 +198,7 @@
             justify-content: center;
             text-align: center;
             cursor: pointer;
-            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
             user-select: none;
             height: 100%;
@@ -310,7 +310,6 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            transition: background 0.15s, border-color 0.15s;
         }
 
         .btn-top-back:active {
@@ -347,7 +346,6 @@
             align-items: center;
             gap: 3px;
             white-space: nowrap;
-            transition: background 0.15s, border-color 0.15s;
         }
 
         .btn-iframe-act:active {
@@ -470,152 +468,12 @@
 
         .toast-msg.show { opacity: 1; transform: scale(1); }
         .toast-icon { font-size: 30px; line-height: 1; }
-
-        /* =========================================================
-           GIAO DIỆN TRÌNH DUYỆT MÁY TÍNH / MÀN HÌNH LỚN (>= 768px)
-           ========================================================= */
-        @media (min-width: 768px) {
-            .bottom-dock {
-                display: none;
-            }
-
-            #view-home {
-                padding: 36px 32px 48px 32px;
-            }
-
-            .home-wrapper {
-                max-width: 1180px;
-                margin: auto;
-                gap: 28px;
-            }
-
-            .home-badge-row {
-                padding: 6px 16px;
-                margin-bottom: 10px;
-            }
-
-            .home-badge-text {
-                font-size: 12px;
-                letter-spacing: 0.9px;
-            }
-
-            .home-title {
-                font-size: 34px;
-                margin-bottom: 6px;
-            }
-
-            .home-sub {
-                font-size: 15.5px;
-            }
-
-            .app-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 18px;
-            }
-
-            .app-tile {
-                border-radius: 22px;
-                padding: 26px 18px;
-            }
-
-            .app-tile:hover {
-                transform: translateY(-4px);
-                background: rgba(38, 52, 74, 0.96);
-                border-color: rgba(56, 189, 248, 0.55);
-                box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
-            }
-
-            .tile-icon {
-                width: 66px;
-                height: 66px;
-                border-radius: 18px;
-                font-size: 31px;
-                margin-bottom: 14px;
-            }
-
-            .tile-title {
-                font-size: 17px;
-                margin-bottom: 6px;
-            }
-
-            .tile-desc {
-                font-size: 13.5px;
-                line-height: 1.45;
-            }
-
-            .iframe-view {
-                bottom: 0;
-            }
-
-            .iframe-topbar {
-                min-height: 54px;
-                padding: 0 20px;
-                gap: 12px;
-            }
-
-            .btn-top-back {
-                width: auto;
-                height: 36px;
-                padding: 0 13px;
-                gap: 5px;
-                font-size: 19px;
-            }
-
-            .btn-top-back::after {
-                content: "Trang chủ";
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .btn-top-back:hover {
-                background: #334155;
-                border-color: rgba(56, 189, 248, 0.5);
-            }
-
-            .iframe-title {
-                font-size: 15.5px;
-            }
-
-            .iframe-actions {
-                gap: 8px;
-            }
-
-            .btn-iframe-act {
-                padding: 8px 14px;
-                font-size: 13px;
-                border-radius: 9px;
-            }
-
-            .btn-iframe-act:hover {
-                background: #334155;
-                border-color: #475569;
-            }
-
-            .btn-iframe-act.primary:hover {
-                background: #1d4ed8;
-            }
-
-            .exit-focus-fab {
-                right: 20px;
-                bottom: 20px;
-                padding: 10px 16px;
-                font-size: 13px;
-            }
-        }
-
-        /* Màn hình máy tính rộng (>= 1080px): hiển thị 4 cột */
-        @media (min-width: 1080px) {
-            .app-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 20px;
-            }
-        }
     </style>
 </head>
 <body>
 
 <!-- =========================================================================
-     MÀN HÌNH CHÍNH: HIỂN THỊ CÁC MỤC APP
+     MÀN HÌNH CHÍNH: TIÊU ĐỀ NẰM TRÊN CÙNG, CÁC CÔNG CỤ ĐỒNG ĐỀU
      ========================================================================= -->
 <div id="view-home">
     <div class="home-wrapper">
@@ -671,49 +529,49 @@
                 <div class="tile-desc">Kiểm tra chuyển đổi Model trên chuyền</div>
             </div>
 
-            <!-- 7. GOLDEN SAMPLE LIBRARY -->
+            <!-- 6B. GOLDEN SAMPLE LIBRARY -->
             <div class="app-tile tile-golden" onclick="switchApp('GOLDEN')">
                 <div class="tile-icon">🏆</div>
                 <div class="tile-title">Golden Sample Library</div>
                 <div class="tile-desc">Thư viện mẫu chuẩn Golden Sample</div>
             </div>
 
-            <!-- 8. PM DIGITAL LIBRARY -->
+            <!-- 6C. PM DIGITAL LIBRARY -->
             <div class="app-tile tile-pm-lib" onclick="switchApp('PM_LIB')">
                 <div class="tile-icon">📚</div>
                 <div class="tile-title">PM Digital Library</div>
                 <div class="tile-desc">Thư viện tài liệu số bảo trì PM</div>
             </div>
 
-            <!-- 9. TD CONTROL -->
+            <!-- 6D. TD CONTROL -->
             <div class="app-tile tile-td" onclick="switchApp('TD')">
                 <div class="tile-icon">📑</div>
                 <div class="tile-title">TD Control</div>
                 <div class="tile-desc">Tra cứu & quản lý Temporary Deviation (TD)</div>
             </div>
 
-            <!-- 10. INPUT SN - WEB -->
+            <!-- 7. INPUT SN - WEB -->
             <div class="app-tile tile-sn-web" onclick="switchApp('INPUT_SN')">
                 <div class="tile-icon">🔢</div>
                 <div class="tile-title">Input SN - Web</div>
                 <div class="tile-desc">Quét & nhập nhanh S/N trên Web</div>
             </div>
 
-            <!-- 11. REPORT LABEL -->
+            <!-- 7. REPORT LABEL -->
             <div class="app-tile tile-report" onclick="switchApp('REPORT')">
                 <div class="tile-icon">📸</div>
                 <div class="tile-title">Report Label</div>
                 <div class="tile-desc">Gửi ảnh kiểm tra tem lên SharePoint</div>
             </div>
 
-            <!-- 12. REPORT TEARDOWN (FAI TEARDOWN) -->
+            <!-- 8. REPORT TEARDOWN (FAI TEARDOWN) -->
             <div class="app-tile tile-fai" onclick="switchApp('FAI')">
                 <div class="tile-icon">🛠️</div>
                 <div class="tile-title">Report Teardown</div>
                 <div class="tile-desc">Form báo cáo kiểm tra FAI Teardown</div>
             </div>
 
-            <!-- 13. INPUT SN - FORM -->
+            <!-- 9. INPUT SN - FORM -->
             <div class="app-tile tile-sn-form" onclick="switchApp('INPUT_SN_FORM')">
                 <div class="tile-icon">📝</div>
                 <div class="tile-title">Input SN - Form</div>
@@ -724,7 +582,7 @@
 </div>
 
 <!-- =========================================================================
-     13 KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
+     KHUNG NHÚNG IFRAME ĐỘC LẬP (GIỮ NGUYÊN TRẠNG THÁI KHI CHUYỂN TAB)
      ========================================================================= -->
 
 <!-- 1. CHECK ECO -->
@@ -1017,7 +875,7 @@
 <button class="exit-focus-fab" onclick="toggleFocusMode(false)">⤡ Hiện thanh trên</button>
 
 <!-- =========================================================================
-     THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (CHỈ HIỆN TRÊN ĐIỆN THOẠI)
+     THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (LUÔN CỐ ĐỊNH Ở DƯỚI CÙNG)
      ========================================================================= -->
 <div class="bottom-dock">
     <div class="dock-item active" id="dock-HOME" onclick="switchApp('HOME')">
@@ -1107,7 +965,7 @@
             const manifestObj = {
                 name: "IPQC WorkHub",
                 short_name: "IPQC Hub",
-                description: "Sổ tay Kiểm tra IPQC - Tất cả công cụ trong 1 Web App",
+                description: "Sổ tay Kiểm tra IPQC - Gom trọn các công cụ trong 1 Web App",
                 start_url: startHref,
                 display: "standalone",
                 orientation: "portrait",
